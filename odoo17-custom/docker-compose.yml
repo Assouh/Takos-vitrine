@@ -1,0 +1,64 @@
+services:
+  web:
+    image: odoo:17.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+    environment:
+      # UTILISER L'UTILISATEUR 'odoo' CRÉÉ PAR LE SCRIPT SQL
+      - HOST=db
+      - USER=odoo                    # ← CHANGER ICI
+      - PASSWORD=odoo                # ← CHANGER ICI (ou garder 'odoo' si c'est le mot de passe)
+      - POSTGRES_DB=postgres         # ← AJOUTER CETTE LIGNE
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres       # L'utilisateur principal PostgreSQL
+      - POSTGRES_PASSWORD=odoo       # Mot de passe pour l'utilisateur 'postgres'
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d  # Votre script sera exécuté ici
+    restart: unless-stopped
+    command: postgres -c max_connections=100 -c log_statement=all
+
+  # Service pgAdmin (Gestion de la Base de Données - Optionnel)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "8080:80" # Accès via http://localhost:8080
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # Service Portainer (Gestion de l'Environnement Docker)
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    command: -H unix:///var/run/docker.sock
+    restart: always
+    ports:
+      - "9000:9000" # Interface Web de Portainer
+      - "8000:8000" # Agent Edge (optionnel)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data # Volume pour les données de Portainer
+    # La ligne suivante n'est nécessaire que si vous êtes sur Linux
+    # user: "1000:1000"
+
+volumes:
+  odoo-web-data:
+  odoo-db-data:
+  portainer_data:

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Page d'accueil -->
+    <template id="homepage" name="Homepage">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <div class="text-center">
+                    <h1 class="display-3 fw-bold text-primary">Takos Africa</h1>
+                    <p class="lead text-muted">Solutions énergétiques durables au Cameroun</p>
+                    <div class="mt-4">
+                        <a href="/services" class="btn btn-primary btn-lg me-2">Nos Services</a>
+                        <a href="/contact" class="btn btn-outline-primary btn-lg">Contactez-nous</a>
+                    </div>
+                </div>
+                
+                <div class="row mt-5 g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-sun-fill text-warning" style="font-size: 3rem;"></i>
+                                <h5 class="card-title mt-3">Énergie Solaire</h5>
+                                <p class="card-text">Installation photovoltaïque complète</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-droplet-fill text-info" style="font-size: 3rem;"></i>
+                                <h5 class="card-title mt-3">Pompage Solaire</h5>
+                                <p class="card-text">Systèmes de pompage écologiques</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-building text-success" style="font-size: 3rem;"></i>
+                                <h5 class="card-title mt-3">Construction</h5>
+                                <p class="card-text">Bâtiments éco-responsables</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Page contact -->
+    <template id="contact_page" name="Contact">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <h1 class="text-center mb-4">Contactez-nous</h1>
+                <div class="row">
+                    <div class="col-lg-6 mx-auto">
+                        <div class="card shadow">
+                            <div class="card-body p-4">
+                                <form action="/contact" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Nom complet *</label>
+                                        <input type="text" class="form-control" name="name" required="required"/>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" name="email" required="required"/>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Message *</label>
+                                        <textarea class="form-control" name="message" rows="5" required="required"></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Page Services -->
+    <template id="services_page" name="Services">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <h1 class="text-center mb-5">Nos Services</h1>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow">
+                            <div class="card-body">
+                                <h3>Installation Solaire</h3>
+                                <p>Solutions photovoltaïques complètes pour particuliers et entreprises.</p>
+                                <ul>
+                                    <li>Étude et dimensionnement</li>
+                                    <li>Installation de panneaux</li>
+                                    <li>Maintenance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow">
+                            <div class="card-body">
+                                <h3>Pompage Solaire</h3>
+                                <p>Systèmes de pompage écologiques et économiques.</p>
+                                <ul>
+                                    <li>Pompes submersibles</li>
+                                    <li>Irrigation agricole</li>
+                                    <li>Eau potable</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
