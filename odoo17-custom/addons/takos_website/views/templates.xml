@@ -1,85 +1,288 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Page d'accueil -->
-    <template id="homepage" name="Homepage">
+    <!-- Layout principal avec header et footer -->
+    <template id="takos_layout" name="Takos Layout">
         <t t-call="website.layout">
-            <div class="container mt-5 mb-5">
-                <div class="text-center">
-                    <h1 class="display-3 fw-bold text-primary">Takos Africa</h1>
-                    <p class="lead text-muted">Solutions énergétiques durables au Cameroun</p>
-                    <div class="mt-4">
-                        <a href="/services" class="btn btn-primary btn-lg me-2">Nos Services</a>
-                        <a href="/contact" class="btn btn-outline-primary btn-lg">Contactez-nous</a>
-                    </div>
-                </div>
-                
-                <div class="row mt-5 g-4">
-                    <div class="col-md-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <i class="bi bi-sun-fill text-warning" style="font-size: 3rem;"></i>
-                                <h5 class="card-title mt-3">Énergie Solaire</h5>
-                                <p class="card-text">Installation photovoltaïque complète</p>
+            <!-- Header personnalisé -->
+            <div id="wrap" class="takos-wrap">
+                <header class="takos-header sticky-top">
+                    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                        <div class="container">
+                            <a class="navbar-brand" href="/">
+                                <img src="/takos_website/static/src/img/takos-logo.png" alt="Takos Africa" height="50"/>
+                            </a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                                <span class="navbar-toggler-icon"/>
+                            </button>
+                            <div class="collapse navbar-collapse" id="navbarNav">
+                                <ul class="navbar-nav ms-auto">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/">Accueil</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/services">Services</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/portfolios">Portfolio</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/blog">Blog</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/contact">Contact</a>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                            <i class="fa fa-globe"/> Langue
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="?lang=fr_FR">Français</a></li>
+                                            <li><a class="dropdown-item" href="?lang=en_US">English</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <i class="bi bi-droplet-fill text-info" style="font-size: 3rem;"></i>
-                                <h5 class="card-title mt-3">Pompage Solaire</h5>
-                                <p class="card-text">Systèmes de pompage écologiques</p>
+                    </nav>
+                </header>
+
+                <!-- Contenu -->
+                <main class="takos-main">
+                    <t t-raw="0"/>
+                </main>
+
+                <!-- Footer -->
+                <footer class="takos-footer bg-dark text-white py-5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-4 mb-4">
+                                <h4>Takos Africa</h4>
+                                <p>Expert en énergie solaire et construction durable au Cameroun</p>
+                                <div class="social-links mt-3">
+                                    <a href="#" class="text-white me-3"><i class="fa fa-facebook fa-2x"/></a>
+                                    <a href="#" class="text-white me-3"><i class="fa fa-linkedin fa-2x"/></a>
+                                    <a href="#" class="text-white me-3"><i class="fa fa-instagram fa-2x"/></a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 mb-4">
+                                <h5>Liens Rapides</h5>
+                                <ul class="list-unstyled">
+                                    <li><a href="/services" class="text-white-50">Services</a></li>
+                                    <li><a href="/portfolios" class="text-white-50">Portfolio</a></li>
+                                    <li><a href="/blog" class="text-white-50">Blog</a></li>
+                                    <li><a href="/contact" class="text-white-50">Contact</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-4 mb-4">
+                                <h5>Newsletter</h5>
+                                <p>Restez informé de nos actualités</p>
+                                <form id="newsletterForm" class="newsletter-form">
+                                    <div class="input-group">
+                                        <input type="email" class="form-control" placeholder="Votre email" name="email" required="required"/>
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="fa fa-paper-plane"/>
+                                        </button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <i class="bi bi-building text-success" style="font-size: 3rem;"></i>
-                                <h5 class="card-title mt-3">Construction</h5>
-                                <p class="card-text">Bâtiments éco-responsables</p>
-                            </div>
+                        <hr class="bg-white"/>
+                        <div class="text-center">
+                            <p class="mb-0">© 2024 Takos Africa. Tous droits réservés.</p>
                         </div>
                     </div>
-                </div>
+                </footer>
             </div>
         </t>
     </template>
 
-    <!-- Page contact -->
-    <template id="contact_page" name="Contact">
-        <t t-call="website.layout">
-            <div class="container mt-5 mb-5">
-                <h1 class="text-center mb-4">Contactez-nous</h1>
-                <div class="row">
-                    <div class="col-lg-6 mx-auto">
-                        <div class="card shadow">
-                            <div class="card-body p-4">
-                                <form action="/contact" method="post">
-                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                    
-                                    <div class="mb-3">
-                                        <label class="form-label">Nom complet *</label>
-                                        <input type="text" class="form-control" name="name" required="required"/>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label class="form-label">Email *</label>
-                                        <input type="email" class="form-control" name="email" required="required"/>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label class="form-label">Message *</label>
-                                        <textarea class="form-control" name="message" rows="5" required="required"></textarea>
-                                    </div>
-                                    
-                                    <button type="submit" class="btn btn-primary w-100">Envoyer</button>
-                                </form>
+    <!-- Page d'accueil -->
+    <template id="homepage" name="Homepage">
+        <t t-call="takos_website.takos_layout">
+            <!-- Hero Section avec parallax -->
+            <section class="hero-section parallax-section" style="background-image: url('/takos_website/static/src/img/solar-panel-installation-cameroon.jpg');">
+                <div class="hero-overlay">
+                    <div class="container text-center text-white">
+                        <h1 class="display-3 fw-bold mb-4 animate-fade-in">
+                            Takos Africa
+                        </h1>
+                        <p class="lead mb-5 animate-fade-in-delay">
+                            Solutions énergétiques durables et construction éco-responsable
+                        </p>
+                        <div class="animate-fade-in-delay-2">
+                            <a href="/services" class="btn btn-primary btn-lg me-3 magnetic-btn">
+                                Nos Services
+                            </a>
+                            <a href="/contact" class="btn btn-outline-light btn-lg magnetic-btn">
+                                Contactez-nous
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <div class="text-center mb-5 scroll-reveal">
+                        <h2 class="display-5 fw-bold">Nos Services</h2>
+                        <p class="lead text-muted">Des solutions adaptées à vos besoins</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3 scroll-reveal">
+                            <div class="card h-100 glow-card">
+                                <div class="card-body text-center">
+                                    <i class="fa fa-solar-panel fa-3x text-primary mb-3"/>
+                                    <h5 class="card-title">Énergie Solaire</h5>
+                                    <p class="card-text">Installation photovoltaïque complète</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 scroll-reveal">
+                            <div class="card h-100 glow-card">
+                                <div class="card-body text-center">
+                                    <i class="fa fa-water fa-3x text-primary mb-3"/>
+                                    <h5 class="card-title">Pompage Solaire</h5>
+                                    <p class="card-text">Systèmes de pompage écologiques</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 scroll-reveal">
+                            <div class="card h-100 glow-card">
+                                <div class="card-body text-center">
+                                    <i class="fa fa-building fa-3x text-primary mb-3"/>
+                                    <h5 class="card-title">Construction</h5>
+                                    <p class="card-text">Bâtiments durables et modernes</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 scroll-reveal">
+                            <div class="card h-100 glow-card">
+                                <div class="card-body text-center">
+                                    <i class="fa fa-bolt fa-3x text-primary mb-3"/>
+                                    <h5 class="card-title">Électricité</h5>
+                                    <p class="card-text">Solutions industrielles complètes</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- Statistiques -->
+            <section class="py-5 bg-primary text-white">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-4 scroll-reveal">
+                            <h2 class="display-4 fw-bold counter" data-target="150">0</h2>
+                            <p class="lead">Projets Réalisés</p>
+                        </div>
+                        <div class="col-md-3 mb-4 scroll-reveal">
+                            <h2 class="display-4 fw-bold counter" data-target="500">0</h2>
+                            <p class="lead">kW Installés</p>
+                        </div>
+                        <div class="col-md-3 mb-4 scroll-reveal">
+                            <h2 class="display-4 fw-bold counter" data-target="98">0</h2>
+                            <p class="lead">% Satisfaction</p>
+                        </div>
+                        <div class="col-md-3 mb-4 scroll-reveal">
+                            <h2 class="display-4 fw-bold counter" data-target="10">0</h2>
+                            <p class="lead">Ans d'Expérience</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-5">
+                <div class="container text-center">
+                    <div class="scroll-reveal">
+                        <h2 class="display-5 fw-bold mb-4">Prêt à démarrer votre projet ?</h2>
+                        <p class="lead mb-4">Contactez-nous dès aujourd'hui pour une consultation gratuite</p>
+                        <a href="/contact" class="btn btn-primary btn-lg magnetic-btn">
+                            Demander un devis
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- Page Contact -->
+    <template id="contact_page" name="Contact Page">
+        <t t-call="takos_website.takos_layout">
+            <section class="py-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <h1 class="display-5 fw-bold mb-4">Contactez-nous</h1>
+                            <p class="lead mb-4">Nous sommes à votre écoute pour répondre à toutes vos questions</p>
+
+                            <div class="mb-4">
+                                <h5><i class="fa fa-map-marker-alt text-primary me-2"/>Adresse</h5>
+                                <p>Douala, Cameroun</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5><i class="fa fa-phone text-primary me-2"/>Téléphone</h5>
+                                <p>+237 XXX XXX XXX</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5><i class="fa fa-envelope text-primary me-2"/>Email</h5>
+                                <p>contact@takos-africa.com</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <form action="/contact" method="post" class="contact-form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Nom complet *</label>
+                                    <input type="text" class="form-control" name="name" required="required"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" class="form-control" name="email" required="required"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Téléphone</label>
+                                    <input type="tel" class="form-control" name="phone"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Sujet</label>
+                                    <input type="text" class="form-control" name="subject"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Message *</label>
+                                    <textarea class="form-control" name="message" rows="5" required="required"/>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    Envoyer le message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- Page de remerciement -->
+    <template id="contact_thanks" name="Contact Thanks">
+        <t t-call="takos_website.takos_layout">
+            <section class="py-5">
+                <div class="container text-center">
+                    <i class="fa fa-check-circle text-success" style="font-size: 5rem;"/>
+                    <h1 class="display-4 fw-bold my-4">Merci !</h1>
+                    <p class="lead mb-4">Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.</p>
+                    <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+                </div>
+            </section>
         </t>
     </template>
 </odoo>

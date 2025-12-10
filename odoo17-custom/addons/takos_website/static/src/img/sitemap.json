@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "pages": [
+    {
+      "url": "/",
+      "title": "Home",
+      "priority": "1.0"
+    },
+    {
+      "url": "/services",
+      "title": "Services",
+      "priority": "0.8"
+    },
+    {
+      "url": "/portfolios",
+      "title": "Portfolios",
+      "priority": "0.8"
+    },
+    {
+      "url": "/blog",
+      "title": "Blog",
+      "priority": "0.8"
+    },
+    {
+      "url": "/contact",
+      "title": "Contact",
+      "priority": "0.9"
+    }
+  ]
+}

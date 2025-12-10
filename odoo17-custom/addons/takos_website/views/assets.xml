@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_frontend" inherit_id="web.assets_frontend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" href="/takos_website/static/src/css/animations.css"/>
+            <link rel="stylesheet" href="/takos_website/static/src/css/custom.css"/>
+            <script type="text/javascript" src="/takos_website/static/src/js/animations.js"/>
+            <script type="text/javascript" src="/takos_website/static/src/js/main.js"/>
+        </xpath>
+    </template>
+</odoo>
